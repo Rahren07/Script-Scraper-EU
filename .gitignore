@@ -1,0 +1,37 @@
+# Python
+.venv/
+venv/
+backend/venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Local toolchains / OCR installs
+.tools/
+
+# Runtime data (generated locally)
+downloads/*
+!downloads/.gitkeep
+output/*
+!output/.gitkeep
+backend/.cache/
+
+# Credentials / secrets (never commit)
+.env
+backend/google_credentials.json
+backend/google_drive_token.json
+backend/google_drive_state.json
+backend/gr_creds.json
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.local
+
+# Node (legacy; not used by script-scraper)
+node_modules/
+dist/
