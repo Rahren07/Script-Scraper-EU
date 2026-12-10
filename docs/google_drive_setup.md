@@ -14,8 +14,10 @@ Use this if you want the pipeline to upload DOCX files to Google Drive and write
 8. Save it as:
 
 ```text
-backend/google_credentials.json
+google_credentials.json
 ```
+
+Save it in the repository root.
 
 ## 2. First login
 
@@ -24,8 +26,10 @@ Run the pipeline **without** `--no-drive`. On first upload, a browser window ope
 After approval, a token is saved to:
 
 ```text
-backend/google_drive_token.json
+google_drive_token.json
 ```
+
+The token is saved next to the credentials, in the repository root.
 
 Future runs reuse this token automatically.
 
@@ -41,7 +45,7 @@ https://drive.google.com/drive/folders/FOLDER_ID_HERE
 3. Pass it when running:
 
 ```bash
-python3 -m backend.pipeline_runner \
+uv run python -m script_scraper \
   --excel "examples/input_template.xlsx" \
   --drive-folder-id FOLDER_ID_HERE
 ```

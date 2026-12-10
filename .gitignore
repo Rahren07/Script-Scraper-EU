@@ -1,7 +1,6 @@
 # Python
 .venv/
 venv/
-backend/venv/
 __pycache__/
 *.py[cod]
 *$py.class
@@ -17,14 +16,14 @@ downloads/*
 !downloads/.gitkeep
 output/*
 !output/.gitkeep
-backend/.cache/
+.cache/
 
 # Credentials / secrets (never commit)
 .env
-backend/google_credentials.json
-backend/google_drive_token.json
-backend/google_drive_state.json
-backend/gr_creds.json
+google_credentials.json
+google_drive_token.json
+google_drive_state.json
+gr_creds.json
 
 # OS / IDE
 .DS_Store

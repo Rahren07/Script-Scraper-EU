@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "script-scraper-eu"
+version = "0.1.0"
+description = "Download book scripts via a fallback chain, convert to DOCX, OCR scanned PDFs, translate, and optionally upload to Google Drive."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    # Core pipeline
+    "playwright>=1.40.0",
+    "openpyxl>=3.1.0",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "pdf2docx>=0.5.8",
+    "ebooklib>=0.18",
+    "python-docx>=1.1.0",
+    "langdetect>=1.0.9",
+    "deep-translator>=1.11.4",
+    "pymupdf>=1.23.0",
+    "pytesseract>=0.3.10",
+    "Pillow>=10.0.0",
+    "adblockparser>=0.7",
+    # Optional in practice: only imported when Google Drive upload is enabled
+    "google-api-python-client>=2.100.0",
+    "google-auth-httplib2>=0.2.0",
+    "google-auth-oauthlib>=1.1.0",
+]
+
+[project.optional-dependencies]
+# Patched Firefox used by the OceanOfPDF source; falls back to Chrome when absent.
+antibot = ["camoufox>=0.5.0"]
+# Apple Vision OCR fallback (macOS only).
+ocr-macos = [
+    "ocrmac",
+    "pyobjc-core",
+    "pyobjc-framework-Cocoa",
+    "pyobjc-framework-Quartz",
+    "pyobjc-framework-Vision",
+]
+
+[project.scripts]
+script-scraper = "script_scraper.cli:main"
+script-scraper-upload = "script_scraper.tools.upload_drive:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -8,13 +8,13 @@ LibGen → Z-Library → OceanOfPDF → mark as "not found"
 
 Implemented in:
 
-- `backend/scrapers/download_orchestrator.py` — builds the chain
-- `backend/scrapers/libgen_downloader.py`
-- `backend/scrapers/zlib_downloader.py`
-- `backend/scrapers/ocean_downloader.py`
-- `backend/scrapers/base_downloader.py` — shared matching + orchestration
-- `backend/scrapers/easylist_adblock.py` — EasyList ad blocking
-- `backend/scrapers/browser_guard.py` — navigation allowlist + popup guard
+- `src/script_scraper/scrapers/download_orchestrator.py` — builds the chain
+- `src/script_scraper/scrapers/libgen_downloader.py`
+- `src/script_scraper/scrapers/zlib_downloader.py`
+- `src/script_scraper/scrapers/ocean_downloader.py`
+- `src/script_scraper/scrapers/base_downloader.py` — shared matching + orchestration
+- `src/script_scraper/scrapers/easylist_adblock.py` — EasyList ad blocking
+- `src/script_scraper/scrapers/browser_guard.py` — navigation allowlist + popup guard
 
 ## Input Excel formats
 
@@ -47,11 +47,15 @@ Browser sources (Z-Library, OceanOfPDF) use EasyList filter lists (same family a
 - `easyprivacy.txt` — trackers
 - `fanboy-annoyance.txt` — annoyances / popups
 
-Lists are cached under `backend/.cache/easylist/` for 24 hours.
+Lists are cached under `.cache/easylist/` for 24 hours.
 
 A **navigation allowlist** also blocks full-page redirects away from known mirrors.
 
+Z-Library mirrors are validated against real Z-Library DOM markers, so dead or parked domains are skipped instead of silently returning no results. Override the mirror list with `ZLIBRARY_BASE_URL`.
+
 LibGen uses HTTP requests and prefers direct `get.php` / mirror download links.
+
+OceanOfPDF is Cloudflare-protected. Install the `antibot` extra and fetch the Camoufox browser for the headless bypass (`uv sync --extra antibot && uv run camoufox fetch`); headed Chrome also works as a fallback.
 
 ## Run
 

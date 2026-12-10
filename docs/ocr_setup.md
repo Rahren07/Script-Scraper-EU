@@ -30,21 +30,17 @@ Verify:
 tesseract --version
 ```
 
-Python OCR packages come from `requirements.txt` (`pymupdf`, `pytesseract`, `Pillow`).
+Python OCR packages are declared in `pyproject.toml` (`pymupdf`, `pytesseract`, `Pillow`).
 
 ### Optional macOS Vision fallback
 
 ```bash
-pip install ocrmac \
-  "pyobjc-core==10.3.2" \
-  "pyobjc-framework-Cocoa==10.3.2" \
-  "pyobjc-framework-Quartz==10.3.2" \
-  "pyobjc-framework-Vision==10.3.2"
+uv sync --extra ocr-macos
 ```
 
 ## Conversion order
 
-In `backend/utils/format_converter.py`:
+In `src/script_scraper/conversion/format_converter.py`:
 
 1. Scanned PDF? → OCR → DOCX  
 2. Else `pdf2docx`  
